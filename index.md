@@ -5,6 +5,8 @@ title: Home
 
 ## Updates
 
+<ul class="link-list">
 {% for post in site.posts %}
-* [{{ post.title }}]({{ post.url | relative_url }}) - {{ post.date | date: "%B %d, %Y" }}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="meta">— {{ post.date | date: "%B %d, %Y" }}</span></li>
 {% endfor %}
+</ul>

@@ -4,51 +4,49 @@ layout: default
 <article>
   <h1>{{ page.title }}</h1>
   {% if page.co_authors %}
-    <p class="co-authors">This post was co-authored with:
+    <p class="co-authors meta">This post was co-authored with:
       {% for co_author in page.co_authors %}
         {% if co_author.orcid %}<a href="https://orcid.org/{{ co_author.orcid }}">{{ co_author.name }}</a>{% elsif co_author.url %}<a href="{{ co_author.url }}">{{ co_author.name }}</a>{% else %}{{ co_author.name }}{% endif %}{% unless forloop.last %}, {% endunless %}
       {% endfor %}
     </p>
   {% endif %}
-  <p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
   <hr>
   {{ content }}
   {% if page.updates %}
-    <div class="post-updates" style="background: #fdfdfd; border-left: 4px solid #0066cc; padding: 15px; margin: 20px 0; font-size: 0.9em;">
-      <strong style="text-transform: uppercase; letter-spacing: 0.05em; color: #0066cc;">Updates:</strong>
+    <div class="card" style="border-left:3px solid var(--green);margin:20px 0;">
+      <strong style="text-transform: uppercase; letter-spacing: 0.05em; color: var(--green-dark);">Updates</strong>
       <ul style="list-style: none; padding-left: 0; margin-top: 10px;">
         {% for update in page.updates %}
         <li style="margin-bottom: 8px;">
-          <code style="font-weight: bold; background: #eee; padding: 2px 5px; border-radius: 3px;">
+          <code style="font-weight: bold; background: var(--green-light); padding: 2px 5px; border-radius: 3px;">
             {{ update.date | date: "%B %d, %Y" }}
-          </code> 
+          </code>
           — {{ update.content }}
         </li>
         {% endfor %}
       </ul>
     </div>
   {% endif %}
-  <p class="post-tags">
-  Tags: 
+  {% if page.tags and page.tags != empty %}
+  <p class="post-tags pill-row">
   {% for tag in page.tags %}
-    <span class="tag" style="background: #f0f0f0; padding: 2px 8px; border-radius: 4px; margin-right: 5px; font-size: 0.8em;">
-      {{ tag }}
-    </span>
+    <span class="pill">{{ tag }}</span>
   {% endfor %}
   </p>
+  {% endif %}
   <hr>
- <hr>
 {% assign post_filename = page.path | split: '/' | last %}
 {% assign date_prefix = page.date | date: '%Y-%m-%d-' %}
 {% assign slug = post_filename | remove: '.md' | remove: '.markdown' | remove: date_prefix %}
 {% assign doi_record = site.data.dois[slug] %}
 {% assign toot_record = site.data.toots[slug] %}
 
-<div style="font-size: 0.9em; color: #555; margin-top: 20px; padding: 15px; border: 1px solid #eee; border-radius: 5px; background-color: #f9f9f9; line-height: 1.6;">
+<div class="card meta" style="line-height:1.6;">
   {% if doi_record.doi and doi_record.doi != '' %}
-    <strong>Recommended Citation:</strong><br>
-    <a href="{{ site.author.uri | default: site.id }}" target="_blank" style="color: #555; text-decoration: none;">{{ site.author.name | default: site.author }}</a>{% if page.co_authors %}{% assign co_author_count = page.co_authors | size %}{% for co_author in page.co_authors %}{% if forloop.last %}{% if co_author_count == 1 %} &amp; {% else %}, &amp; {% endif %}{% else %}, {% endif %}{% if co_author.orcid %}<a href="https://orcid.org/{{ co_author.orcid }}" target="_blank" style="color: #555; text-decoration: none;">{{ co_author.name }}</a>{% elsif co_author.url %}<a href="{{ co_author.url }}" target="_blank" style="color: #555; text-decoration: none;">{{ co_author.name }}</a>{% else %}{{ co_author.name }}{% endif %}{% endfor %}{% endif %} ({{ page.date | date: '%B %d, %Y' }}). "{{ doi_record.title }}." <em>{{ site.title }}</em>.
-    <a href="https://doi.org/{{ doi_record.doi }}" target="_blank" style="color:#0066cc; text-decoration:underline;">https://doi.org/{{ doi_record.doi }}</a>
+    <strong style="color:var(--ink);">Recommended Citation:</strong><br>
+    <a href="{{ site.author.uri | default: site.id }}" target="_blank">{{ site.author.name | default: site.author }}</a>{% if page.co_authors %}{% assign co_author_count = page.co_authors | size %}{% for co_author in page.co_authors %}{% if forloop.last %}{% if co_author_count == 1 %} &amp; {% else %}, &amp; {% endif %}{% else %}, {% endif %}{% if co_author.orcid %}<a href="https://orcid.org/{{ co_author.orcid }}" target="_blank">{{ co_author.name }}</a>{% elsif co_author.url %}<a href="{{ co_author.url }}" target="_blank">{{ co_author.name }}</a>{% else %}{{ co_author.name }}{% endif %}{% endfor %}{% endif %} ({{ page.date | date: '%B %d, %Y' }}). "{{ doi_record.title }}." <em>{{ site.title }}</em>.
+    <a href="https://doi.org/{{ doi_record.doi }}" target="_blank">https://doi.org/{{ doi_record.doi }}</a>
   {% else %}
     No DOI has been issued by Rogue Scholar yet. Please check back later for a recommended citation.
   {% endif %}
