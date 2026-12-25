@@ -1,0 +1,40 @@
+/* Blog-only overrides, loaded after the main site's /assets/css/style.css */
+
+/* Side padding: the main stylesheet's .page-content shorthand zeroes .wrap's */
+.wrap.page-content {
+  padding-left: 24px;
+  padding-right: 24px;
+  overflow-wrap: break-word; /* long URLs wrap instead of widening the page */
+}
+
+/* Images: centered, never wider than the column, always in proportion.
+   A width="..." attribute acts as the preferred size. */
+.page-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.25rem auto;
+}
+
+/* Images with no set width (Markdown images) also fit within the screen height */
+.page-content img:not([width]) {
+  width: auto;
+  max-height: 80vh;
+}
+
+/* Fediverse comment avatars and emoji stay inline */
+.page-content .page__comments img {
+  display: inline-block;
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* Tables: centered; wide ones scroll on small screens */
+.page-content table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
