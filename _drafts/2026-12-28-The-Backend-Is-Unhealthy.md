@@ -52,3 +52,6 @@ None of this is free. Many institutional repositories are run by small teams on 
 Springer Nature will _probably_ be back online soon. I doubt the public will ever have full details on the postmortem - hopefully, a benevolent shareholder or a values-aligned insider will share details with the world on what happened. 
 
 One way we can all help make the backend a bit more healthy in the new year is to ensure our manuscripts are deposited into institutional repositories (at our universities and with our funders if they have them).
+
+## Acknowledgement
+Thanks to [Carly Robinson](https://orcid.org/0000-0002-8523-1478) for her review of earlier version of this blog post that improved the piece. 
