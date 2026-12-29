@@ -14,7 +14,7 @@ Zingers aside, the disruption exposes a weakness in how we steward and distribut
 
 ## Open Access Without Redundancy Is Not Resilient
 
-Perhaps the sharpest lesson here is that open access publishing, standing alone, does not protect against infrastructure failure. [More than 53 percent](https://annualreport.springernature.com/2025/files/sn-annual-report-2025-en.pdf) of the primary research Springer Nature published last year was open access. On the publisher's own sites, those articles went dark right alongside the paywalled ones. Fortunately, permissive licenses (and for federally funded research, the [federal purpose license](https://www.authorsalliance.org/resources/legal-pathways-to-open-access-no-1/)), meant that a nontrivial share of the research that Springe Nature holds hostage was able to escape.
+Perhaps the sharpest lesson here is that open access publishing, standing alone, does not protect against infrastructure failure. [More than 53 percent](https://annualreport.springernature.com/2025/files/sn-annual-report-2025-en.pdf) of the primary research Springer Nature published last year was open access. On the publisher's own sites, those articles went dark right alongside the paywalled ones. Fortunately, permissive licenses (and for federally funded research, the [federal purpose license](https://www.authorsalliance.org/resources/legal-pathways-to-open-access-no-1/)), meant that a nontrivial share of the research that Springer Nature holds hostage was able to escape.
 
 JP Caparas [drew 400 random 2025 Springer Nature articles](https://news.sulat.com/2026/12/28/springer-nature-outage/) from Crossref and went looking for copies elsewhere, using Europe PMC and OpenAlex. He could open 182 of them, or about 46 percent. For 203 he found no other copy at all. (It's a small sample, and as he notes, a copy can exist without either index knowing about it.) Open licensing did help. Of the 169 articles in the sample with an open access license, only 22 had no copy outside the publisher's sites.
 
@@ -54,4 +54,4 @@ Springer Nature will _probably_ be back online soon. I doubt the public will eve
 One way we can all help make the backend a bit more healthy in the new year is to ensure our manuscripts are deposited into institutional repositories (at our universities and with our funders if they have them).
 
 ## Acknowledgement
-Thanks to [Carly Robinson](https://orcid.org/0000-0002-8523-1478) for her review of earlier version of this blog post that improved the piece. 
+Thanks to [Carly Robinson](https://orcid.org/0000-0002-8523-1478) for her review of an earlier version of this blog post that improved the piece. 
